@@ -2,7 +2,7 @@
 now=$(date +"%Y.%m.%d.%H.%M.%S")
 BACKUP_DIR="${XDG_CACHE_HOME:-$HOME/.backups}/dotfiles/$now"
 
-usage() { echo "Usage: links [-f <FILENAME>]" 1>&2; exit 1; }
+usage() { echo "Usage: slink [-f <FILENAME>]" 1>&2; exit 1; }
 
 link() {
 	DEST="${2/#\~/$HOME}" # fix ~ not expanding inside if statement
@@ -14,6 +14,13 @@ link() {
 		echo "$2 backed up"
 	fi
 	unlink "$DEST" > /dev/null 2>&1
+
+	DEST_DIR="$(dirname "$DEST")"
+	if [[ ! -d "$DEST_DIR" ]]; then
+		printf "creating directory: $DEST_DIR "
+		mkdir -p "$DEST_DIR"
+		printf "OK\n"
+	fi
 
 	printf "linking $FILENAME... "
 	ln -sfn "$1" "$DEST" > /dev/null 2>&1

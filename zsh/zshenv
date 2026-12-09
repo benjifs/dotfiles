@@ -13,5 +13,5 @@ export ZDOTDIR="$XDG_CONFIG_HOME/zsh"
 export ZCACHE="$XDG_CACHE_HOME/zsh"
 
 # Create {.config,.cache}/zsh directories if they dont exist
-[ ! -d $ZDOTDIR ] && mkdir -p $ZDOTDIR
+# [ ! -d $ZDOTDIR ] && mkdir -p $ZDOTDIR
 [ ! -d $ZCACHE ] && mkdir -p $ZCACHE

@@ -1,0 +1,13 @@
+aerospace=~/.config/aerospace
+bin=~/.local/bin
+config/aliases=~/.config/aliases
+config/macos_aliases=~/.config/macos_aliases
+ghostty=~/.config/ghostty
+git=~/.config/git
+gnupg/gpg.conf=~/.config/gnupg/gpg.conf
+gnupg/gpg-agent-macos-intel.conf=~/.config/gnupg/gpg-agent.conf
+nvim=~/.config/nvim
+ssh/config=~/.ssh/config
+tmux=~/.config/tmux
+zsh=~/.config/zsh
+zsh/zshenv=~/.zshenv
