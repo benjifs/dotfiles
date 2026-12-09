@@ -21,8 +21,12 @@ if [ -x /opt/homebrew/bin/brew ]; then            # Apple Silicon
 	eval "$(/opt/homebrew/bin/brew shellenv)"
 elif [ -x /usr/local/bin/brew ]; then             # Intel
 	eval "$(/usr/local/bin/brew shellenv)"
+elif [ -x /opt/local/bin/port ]; then             # Intel w/ MacPorts
+	export PATH="/opt/local/bin:/opt/local/sbin:$PATH"
 fi
 
-eval "$(fnm env --use-on-cd --shell zsh)"
+if command -v fnm >/dev/null 2>&1; then
+	eval "$(fnm env --use-on-cd --shell zsh)"
+fi
 
 export PATH=$XDG_BIN_HOME:$PATH
